@@ -10,6 +10,7 @@ from PyQt6.QtCore import Qt
 
 from pathlib import Path
 import RSA
+import DSA
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 UI_PATH = SCRIPT_DIR / ("RSA_GUI.ui")
@@ -21,28 +22,22 @@ class UiScreen(QDialog):
 		super(UiScreen, self).__init__()
 		loadUi(UI_PATH, self)
 
-		self.radioButton_Encrypt.setChecked(True)
+		self.radioButton_Sign.setChecked(True)
 
 		self.pushButton.clicked.connect(self.spracuj)
 
+		self.DSA = DSA.DSA()
+
 	def spracuj(self):
-		if self.radioButton_Encrypt.isChecked():
-			plain_text = self.textEdit_plainText.toPlainText()
-			plain_text = RSA.normalize_text(plain_text)
+		if self.radioButton_Sign.isChecked():
+			image = ""
 
-			private_key = ""
+			self.DSA.load_file(image)
 
-			if plain_text.strip() == "":
-				QMessageBox.warning(self, "Bad input", "Plain Text cannot be empty")
-				return
+			public_key = ""
 
-			publicKey = self.textEdit_publicKey.toPlainText()
+			private_key, public_key = RSA.generate_keys()
 
-			if publicKey == "":
-				private_key, public_key = RSA.generate_keys()
-			else:
-				public_key = publicKey
-				private_key = self.textEdit_privateKey.toPlainText()
 
 			#preved na tuple
 			if publicKey != "":
