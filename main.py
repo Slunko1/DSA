@@ -7,13 +7,14 @@ from PyQt6.uic import loadUi
 from PyQt6.QtWidgets import QHeaderView
 from PyQt6.QtWidgets import QTableWidgetItem
 from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QFileDialog
 
 from pathlib import Path
 import RSA
 import DSA
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-UI_PATH = SCRIPT_DIR / ("RSA_GUI.ui")
+UI_PATH = SCRIPT_DIR / ("DSA_GUI.ui")
 FONT_PATH = SCRIPT_DIR / "ARCADECLASSIC.ttf"
 
 class UiScreen(QDialog):
@@ -22,88 +23,47 @@ class UiScreen(QDialog):
 		super(UiScreen, self).__init__()
 		loadUi(UI_PATH, self)
 
-		self.radioButton_Sign.setChecked(True)
+		self.file_path = None
+		self.zip_path = None
+		self.save_path = None
 
-		self.pushButton.clicked.connect(self.spracuj)
+		self.private_key = None
+		self.public_key = None
 
 		self.DSA = DSA.DSA()
 
-	def spracuj(self):
-		if self.radioButton_Sign.isChecked():
-			image = ""
+		self.fileToSign_Button.clicked.connect(self.load_file)
+		self.saveToPath_Button.clicked.connect(self.load_path_to_save)
 
-			self.DSA.load_file(image)
+	def load_file(self):
+		path_to_file, _ = QFileDialog.getOpenFileName(self, "Select file")
 
-			public_key = ""
+		if path_to_file:
+			self.DSA.load_path_to_file(path_to_file)
+			self.DSA.load_file_details()
 
-			private_key, public_key = RSA.generate_keys()
+			self.pathToFile_Path.setText(path_to_file)
+			self.load_file_details()
+
+	def load_file_details(self):
+		file_details = (
+				"NAME: " + self.DSA.file_name + "\n"
+				+ "TYPE: " + self.DSA.file_type + "\n"
+				+ "SIZE: " + str(self.DSA.file_size) + " bytes\n"
+				+ "CREATED AT: " + str(self.DSA.file_created) + "\n"
+				+ "MODIFIED AT: " + str(self.DSA.file_modified)
+		)
+
+		self.fileDetails_TextField.setText(file_details)
 
 
-			#preved na tuple
-			if publicKey != "":
-				publicKey = publicKey.replace("(", "").replace(")", "")
+	def load_path_to_save(self):
+		path_to_save = QFileDialog.getExistingDirectory(self, "Select path")
 
-				try:
-					n, e = publicKey.split(",")
-				except:
-					QMessageBox.warning(self, "Bad input", "Public key format is wrong")
-					return
+		if path_to_save is not None:
+			self.DSA.load_save_to_path(path_to_save)
+			self.saveToPath_Path.setText(path_to_save)
 
-				try:
-					int(n)
-					int(e)
-				except:
-					QMessageBox.warning(self, "Bad input", "Public key is not an integer")
-					return
-
-				public_key = (int(n.strip()), int(e.strip()))
-
-			cipher_text, binary_text = RSA.encrypt(plain_text, public_key)
-
-			self.textEdit_publicKey.setPlainText(str(public_key))
-			self.textEdit_privateKey.setPlainText(str(private_key))
-			self.textEdit_binaryText.setPlainText(str(binary_text))
-			self.textEdit_cipheredText.setPlainText(str(cipher_text))
-
-		elif self.radioButton_Decrypt.isChecked():
-			plain_text = self.textEdit_plainText.toPlainText()
-			if plain_text == "":
-				QMessageBox.warning(self, "Bad input", "Plain Text cannot be empty")
-				return
-
-			for i in plain_text:
-				if i not in "0123456789 ":
-					QMessageBox.warning(self, "Bad input", i)
-					return
-
-			private_key = self.textEdit_privateKey.toPlainText()
-
-			if private_key == "":
-				QMessageBox.warning(self, "Bad input", "Private Key cannot be empty")
-				return
-
-			#preved na tuple
-			else:
-				private_key = private_key.replace("(", "").replace(")", "")
-
-				try:
-					n, d = private_key.split(",")
-				except:
-					QMessageBox.warning(self, "Bad input", "Private key format is wrong")
-					return
-
-				try:
-					int(n)
-					int(d)
-				except:
-					QMessageBox.warning(self, "Bad input", "Private key is not an integer")
-					return
-
-				private_key = (int(n.strip()), int(d.strip()))
-
-			decrypted_text = RSA.decrypt(plain_text, private_key)
-
-			self.textEdit_cipheredText.setPlainText(str(decrypted_text))
 
 if __name__ == "__main__":
 	app = QApplication(sys.argv)
