@@ -11,6 +11,7 @@ class DSA:
 		self.path_to_file = None
 
 		self.file_hash = None
+		self.sign_b64 = None
 
 		self.file_name = None
 		self.file_type = None
@@ -49,20 +50,19 @@ class DSA:
 		self.public_key = public_key
 
 	def read_keys(self, key_file_path):
-		with open(key_file_path, 'rb') as file:
+		with open(key_file_path, "rb") as file:
 			key_data = file.read()
 
-		if key_data[:4] != b"RSA ":
+		if not key_data.startswith(b"RSA "):
 			raise ValueError("Invalid key file format")
 
-		key = key_data[4:] # odstran prefix "RSA "
-
 		try:
-			decoded_key = self.decode_base64(key)
+			decoded_key = self.decode_base64(key_data[4:]).decode("ascii")
+			n, key = map(int, decoded_key.split(","))
+
+			return n, key
 		except:
 			raise ValueError("Failed to decode key")
-
-		return decoded_key
 
 	def extract_keys_from_file(self):
 		if self.public_key_path is not None:
@@ -76,57 +76,70 @@ class DSA:
 			except:
 				raise ValueError("Failed to load private key")
 
-	def load_file(self, file_path):
-		self.file_path = file_path
-
 	def hash_file(self):
 		try:
-			with open(self.file_path, 'rb') as file:
+			with open(self.path_to_file, 'rb') as file:
 				data = file.read()
 			self.file_hash = hashlib.sha3_512(data).digest()
 		except:
 			raise ValueError("Failed to hash file")
 
 	def sign(self):
-		self.hash_file()
+		if self.path_to_file is None:
+			raise ValueError("No file selected")
 
-		sign = self.encrypt_hash(self.file_hash)
-		sign_b64 = self.encode_base64(sign)
-
+		if self.save_to_path is None:
+			raise ValueError("No save directory selected")
 		try:
-			sign_path = (self.save_to_path/"DSA"/"signed"/(Path(self.file_name).stem + ".sign"))
-			sign_path.parent.mkdir(parents=True, exist_ok=True)
-
-			with open(sign_path, "w") as file:
-				file.write("RSA_SHA3-512 " + sign_b64)
-
-			zip_path = sign_path.parent / "signed.zip"
-
-			with zipfile.ZipFile(zip_path, "w") as zipf:
-				zipf.write(self.file_path, Path(self.file_path).name)
-				zipf.write(sign_path, sign_path.name)
-
-		except:
-			raise ValueError("Failed to sign file")
-
-	def generate_keys(self):
-		try:
-			priv_key, pub_key = self.RSA.generate_keys()
-
-			self.private_key = self.encode_base64(priv_key)
-			self.public_key = self.encode_base64(pub_key)
-
-			with open(self.save_to_path/"DSA"/"keys"/".priv", "w") as file:
-				file.write("RSA " + self.private_key)
-
-			with open(self.save_to_path/"DSA"/"keys"/".pub", "w") as file:
-				file.write("RSA " + self.public_key)
-
+			self.generate_keys()
 		except:
 			raise ValueError("Failed to generate keys")
 
-	def encrypt_hash(self, file_hash):
-		return self.RSA.encrypt(file_hash, self.private_key)
+		self.hash_file()
+		hash_hex = self.file_hash.hex()
+
+		sign, _ = self.RSA.encrypt(hash_hex, self.private_key)
+		self.sign_b64 = self.encode_base64(sign.encode("ascii"))
+
+		save_path = Path(self.save_to_path)
+		sign_dir = save_path / "DSA"
+		sign_dir.mkdir(parents=True, exist_ok=True)
+
+		zip_path = sign_dir / f"{Path(self.file_name).stem}.zip"
+
+		with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
+			zipf.write(self.path_to_file, Path(self.path_to_file).name)
+			zipf.writestr(Path(self.file_name).stem + ".sign", "RSA_SHA3-512 " + self.sign_b64)
+
+		return zip_path
+
+	def generate_keys(self):
+		if not self.save_to_path:
+			raise ValueError("No save directory selected")
+
+		try:
+			priv_key, pub_key = self.RSA.generate_keys()
+
+			self.private_key = priv_key
+			self.public_key = pub_key
+
+			priv_key_text = f"{priv_key[0]},{priv_key[1]}".encode("ascii")
+			pub_key_text = f"{pub_key[0]},{pub_key[1]}".encode("ascii")
+
+			priv_key_b64 = self.encode_base64(priv_key_text)
+			pub_key_b64 = self.encode_base64(pub_key_text)
+
+			keys_path = Path(self.save_to_path) / "DSA" / "Keys"
+			keys_path.mkdir(parents=True, exist_ok=True)
+
+			with open(keys_path/f"{Path(self.file_name).stem}.priv", "w") as file:
+				file.write("RSA " + priv_key_b64)
+
+			with open(keys_path/f"{Path(self.file_name).stem}.pub", "w") as file:
+				file.write("RSA " + pub_key_b64)
+
+		except:
+			raise ValueError("Failed to generate keys")
 
 	def decrypt_hash(self, file_hash):
 		return self.RSA.decrypt(file_hash, self.public_key)

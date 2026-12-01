@@ -211,7 +211,7 @@ border: 2px solid rgb(0, 255, 65); </string>
           <widget class="QLabel" name="fileDetails_Text">
            <property name="minimumSize">
             <size>
-             <width>0</width>
+             <width>300</width>
              <height>50</height>
             </size>
            </property>
@@ -222,7 +222,7 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">font: 24pt &quot;ArcadeClassic&quot;;
+            <string notr="true">font: 16pt &quot;ArcadeClassic&quot;;
 background-color: rgb(13, 59, 13);
 color: rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -704,7 +704,7 @@ font: 81 60pt &quot;ArcadeClassic&quot;; color:rgb(0, 255, 65);
     </property>
    </widget>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>0</x>

@@ -34,6 +34,8 @@ class UiScreen(QDialog):
 
 		self.fileToSign_Button.clicked.connect(self.load_file)
 		self.saveToPath_Button.clicked.connect(self.load_path_to_save)
+		self.signAndExportZip_Button.clicked.connect(self.sign_file)
+
 
 	def load_file(self):
 		path_to_file, _ = QFileDialog.getOpenFileName(self, "Select file")
@@ -60,10 +62,26 @@ class UiScreen(QDialog):
 	def load_path_to_save(self):
 		path_to_save = QFileDialog.getExistingDirectory(self, "Select path")
 
-		if path_to_save is not None:
+		if path_to_save:
 			self.DSA.load_save_to_path(path_to_save)
 			self.saveToPath_Path.setText(path_to_save)
 
+	def sign_file(self):
+		try:
+			zip_path = self.DSA.sign()
+
+			text = (
+					"HASH: " + self.DSA.file_hash.hex() + "\n"
+					+ "HASH IN BASE64: " + self.DSA.sign_b64 + "\n"
+					+ "SIGNATURE: RSA_SHA3-512 " + self.DSA.sign_b64 + "\n"
+					+ "ZIP: " + str(zip_path)
+			)
+
+			self.fileDetails_TextField.setText(text)
+
+		except Exception as e:
+			QMessageBox.critical(self, "Signing error", str(e))
+			print("SIGNING ERROR:", repr(e), flush=True)
 
 if __name__ == "__main__":
 	app = QApplication(sys.argv)
