@@ -68,7 +68,7 @@
       <enum>QTabWidget::Rounded</enum>
      </property>
      <property name="currentIndex">
-      <number>0</number>
+      <number>1</number>
      </property>
      <widget class="QWidget" name="tabSign">
       <attribute name="title">
@@ -98,7 +98,7 @@ color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
            </property>
            <property name="text">
-            <string>FILE  TO  SIGN..</string>
+            <string>BROWSE  FILES..</string>
            </property>
           </widget>
          </item>
@@ -155,7 +155,7 @@ color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
            </property>
            <property name="text">
-            <string>SAVE  TO  PATH..</string>
+            <string>SAVE  TO..</string>
            </property>
           </widget>
          </item>
@@ -332,6 +332,63 @@ border: 2px solid rgb(0, 255, 65); </string>
          </item>
          <item>
           <widget class="QLabel" name="pathToFileVerify_Path">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(13, 59, 13);
+font: 12pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="browseZipFile_2">
+         <item>
+          <widget class="QPushButton" name="browseZipFile_Button_2">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>300</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(13, 59, 13);
+font: 16pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string>PUBLIC  KEY</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="pathToFileVerify_Path_2">
            <property name="enabled">
             <bool>true</bool>
            </property>

@@ -32,20 +32,26 @@ class UiScreen(QDialog):
 
 		self.DSA = DSA.DSA()
 
-		self.fileToSign_Button.clicked.connect(self.load_file)
+		self.fileToSign_Button.clicked.connect(self.load_file, "file")
 		self.saveToPath_Button.clicked.connect(self.load_path_to_save)
 		self.signAndExportZip_Button.clicked.connect(self.sign_file)
 
+		self.browseZipFile_Button.clicked.connect(self.load_file, "folder")
 
-	def load_file(self):
-		path_to_file, _ = QFileDialog.getOpenFileName(self, "Select file")
 
-		if path_to_file:
-			self.DSA.load_path_to_file(path_to_file)
-			self.DSA.load_file_details()
+	def load_file(self, type):
+		self.file_path, _ = QFileDialog.getOpenFileName(self, f"Select {type}")
 
-			self.pathToFile_Path.setText(path_to_file)
+		if type == "file":
 			self.load_file_details()
+			self.DSA.load_path_to_file(self.file_path)
+
+	def load_path_to_save(self):
+		path_to_save = QFileDialog.getExistingDirectory(self, "Select path")
+
+		if path_to_save:
+			self.DSA.load_save_to_path(path_to_save)
+			self.saveToPath_Path.setText(path_to_save)
 
 	def load_file_details(self):
 		file_details = (
@@ -57,14 +63,6 @@ class UiScreen(QDialog):
 		)
 
 		self.fileDetails_TextField.setText(file_details)
-
-
-	def load_path_to_save(self):
-		path_to_save = QFileDialog.getExistingDirectory(self, "Select path")
-
-		if path_to_save:
-			self.DSA.load_save_to_path(path_to_save)
-			self.saveToPath_Path.setText(path_to_save)
 
 	def sign_file(self):
 		try:
@@ -82,6 +80,13 @@ class UiScreen(QDialog):
 		except Exception as e:
 			QMessageBox.critical(self, "Signing error", str(e))
 			print("SIGNING ERROR:", repr(e), flush=True)
+
+	def verify_file(self):
+		try:
+			self.DSA.verify(self.DSA.path_to_file, self.zip_path)
+
+
+
 
 if __name__ == "__main__":
 	app = QApplication(sys.argv)

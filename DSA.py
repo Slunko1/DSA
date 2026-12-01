@@ -23,8 +23,6 @@ class DSA:
 
 		self.private_key = None
 		self.public_key = None
-		self.private_key_path = None
-		self.public_key_path = None
 
 		self.RSA = RSA.RSA()
 
@@ -49,69 +47,20 @@ class DSA:
 		self.private_key = private_key
 		self.public_key = public_key
 
-	def read_keys(self, key_file_path):
+	def extract_key_from_file(self, key_file_path):
 		with open(key_file_path, "rb") as file:
 			key_data = file.read()
 
 		if not key_data.startswith(b"RSA "):
-			raise ValueError("Invalid key file format")
+			raise ValueError("Invalid public key file format")
 
 		try:
 			decoded_key = self.decode_base64(key_data[4:]).decode("ascii")
-			n, key = map(int, decoded_key.split(","))
+			n, e = map(int, decoded_key.split(","))
 
-			return n, key
+			self.public_key = (n, e)
 		except:
-			raise ValueError("Failed to decode key")
-
-	def extract_keys_from_file(self):
-		if self.public_key_path is not None:
-			try:
-				self.public_key = self.read_keys(self.public_key_path)
-			except:
-				raise ValueError("Failed to load public key")
-		if self.private_key_path is not None:
-			try:
-				self.private_key = self.read_keys(self.private_key_path)
-			except:
-				raise ValueError("Failed to load private key")
-
-	def hash_file(self):
-		try:
-			with open(self.path_to_file, 'rb') as file:
-				data = file.read()
-			self.file_hash = hashlib.sha3_512(data).digest()
-		except:
-			raise ValueError("Failed to hash file")
-
-	def sign(self):
-		if self.path_to_file is None:
-			raise ValueError("No file selected")
-
-		if self.save_to_path is None:
-			raise ValueError("No save directory selected")
-		try:
-			self.generate_keys()
-		except:
-			raise ValueError("Failed to generate keys")
-
-		self.hash_file()
-		hash_hex = self.file_hash.hex()
-
-		sign, _ = self.RSA.encrypt(hash_hex, self.private_key)
-		self.sign_b64 = self.encode_base64(sign.encode("ascii"))
-
-		save_path = Path(self.save_to_path)
-		sign_dir = save_path / "DSA"
-		sign_dir.mkdir(parents=True, exist_ok=True)
-
-		zip_path = sign_dir / f"{Path(self.file_name).stem}.zip"
-
-		with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-			zipf.write(self.path_to_file, Path(self.path_to_file).name)
-			zipf.writestr(Path(self.file_name).stem + ".sign", "RSA_SHA3-512 " + self.sign_b64)
-
-		return zip_path
+			raise ValueError("Failed to decode public key")
 
 	def generate_keys(self):
 		if not self.save_to_path:
@@ -140,6 +89,72 @@ class DSA:
 
 		except:
 			raise ValueError("Failed to generate keys")
+
+	def sign(self):
+		if self.path_to_file is None:
+			raise ValueError("No file selected")
+
+		if self.save_to_path is None:
+			raise ValueError("No save directory selected")
+		try:
+			self.generate_keys()
+		except:
+			raise ValueError("Failed to generate keys")
+
+		self.hash_file(self.path_to_file)
+		hash_hex = self.file_hash.hex()
+
+		sign, _ = self.RSA.encrypt(hash_hex, self.private_key)
+		self.sign_b64 = self.encode_base64(sign.encode("ascii"))
+
+		save_path = Path(self.save_to_path)
+		sign_dir = save_path / "DSA"
+		sign_dir.mkdir(parents=True, exist_ok=True)
+
+		zip_path = sign_dir / f"{Path(self.file_name).stem}.zip"
+
+		with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
+			zipf.write(self.path_to_file, Path(self.path_to_file).name)
+			zipf.writestr(Path(self.file_name).stem + ".sign", "RSA_SHA3-512 " + self.sign_b64)
+
+		return zip_path
+
+	def verify(self, path_to_folder, path_to_public_key):
+		if path_to_folder is None:
+			raise ValueError("No zipfile selected")
+
+		if path_to_public_key is None:
+			raise ValueError("No public key file selected")
+
+		try:
+			self.extract_key_from_file(path_to_public_key)
+
+			with zipfile.ZipFile(path_to_folder, "r") as zipf:
+				signature = zipf.read(self.file_name + ".sign").decode("utf-8")
+
+				if not signature.startswith("RSA_SHA3-512 "):
+					raise ValueError("Invalid signature")
+
+				encrypted_hash = signature[13:]
+
+				decrypted_hash = self.RSA.decrypt(encrypted_hash, self.public_key)
+
+				document_name = next( name for name in zipf.namelist() if name != self.file_name + ".sign")
+
+				document = zipf.read(document_name)
+				self.file_hash = hashlib.sha3_512(document).digest()
+
+				return self.file_hash == decrypted_hash
+		except:
+			raise ValueError("Failed to extract public key")
+
+	def hash_file(self, path_to_file):
+		try:
+			with open(path_to_file, 'rb') as file:
+				data = file.read()
+			return hashlib.sha3_512(data).digest()
+		except:
+			raise ValueError("Failed to hash file")
 
 	def decrypt_hash(self, file_hash):
 		return self.RSA.decrypt(file_hash, self.public_key)
