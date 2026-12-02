@@ -104,27 +104,13 @@ class RSA:
 
 		return decrypted_text
 
-
 	def split_into_blocks(self, plain_text):
 		blocks = []
-		index = 0
-		count = 0
-		new_text = ""
-		while index < len(plain_text):
-			if count < self.bit_size:
-				new_text += plain_text[index]
-				count += 1
-				index += 1
-			else:
-				blocks.append(new_text)
-				new_text = ""
-				count = 0
 
-		if new_text:
-			blocks.append(new_text)
+		for i in range(0, len(plain_text), self.bit_size):
+			blocks.append(plain_text[i:i + self.bit_size])
 
 		return blocks
-
 	def convert_to_ascii(self, string):
 		ascii_values = []
 		for char in range(len(string)):
@@ -154,21 +140,9 @@ class RSA:
 	def convert_binary_to_ascii(self, binary):
 		binary_values = []
 
-		count = 0
-		index = 0
-		ascii_text = ""
-		while index < len(binary):
-			if count < self.bit_size:
-				ascii_text += binary[index]
-				count += 1
-				index += 1
-			else:
-				binary_values.append(int(ascii_text, 2))
-				ascii_text = ""
-				count = 0
-
-		if ascii_text:
-			binary_values.append(int(ascii_text, 2))
+		for i in range(0, len(binary), self.bit_size):
+			byte = binary[i:i + self.bit_size]
+			binary_values.append(int(byte, 2))
 
 		return binary_values
 

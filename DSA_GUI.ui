@@ -23,7 +23,7 @@
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgb(13, 59, 13);</string>
+    <string notr="true">background-color: rgb(4, 30, 4);</string>
    </property>
    <widget class="QWidget" name="widget" native="true">
     <property name="geometry">
@@ -35,7 +35,7 @@
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">background-color: rgb(13, 59, 13);</string>
+     <string notr="true">background-color: rgb(4, 30, 4);</string>
     </property>
     <widget class="QTabWidget" name="tabWidget">
      <property name="geometry">
@@ -59,7 +59,7 @@
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">background-color: rgb(13, 59, 13);</string>
+      <string notr="true">background-color: rgb(4, 30, 4);</string>
      </property>
      <property name="tabPosition">
       <enum>QTabWidget::North</enum>
@@ -68,7 +68,7 @@
       <enum>QTabWidget::Rounded</enum>
      </property>
      <property name="currentIndex">
-      <number>1</number>
+      <number>2</number>
      </property>
      <widget class="QWidget" name="tabSign">
       <attribute name="title">
@@ -92,7 +92,7 @@
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: rgb(13, 59, 13);
+            <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -149,7 +149,7 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: rgb(13, 59, 13);
+            <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -286,7 +286,7 @@ border: 2px solid rgb(0, 255, 65); </string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">background-color: rgb(13, 59, 13);
+          <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -320,7 +320,7 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: rgb(13, 59, 13);
+            <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -363,7 +363,7 @@ border: 2px solid rgb(0, 255, 65); </string>
        <item>
         <layout class="QHBoxLayout" name="browseZipFile_2">
          <item>
-          <widget class="QPushButton" name="browseZipFile_Button_2">
+          <widget class="QPushButton" name="browsePublicKey_Button">
            <property name="minimumSize">
             <size>
              <width>0</width>
@@ -377,18 +377,18 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: rgb(13, 59, 13);
+            <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
            </property>
            <property name="text">
-            <string>PUBLIC  KEY</string>
+            <string>PUBLIC  KEY..</string>
            </property>
           </widget>
          </item>
          <item>
-          <widget class="QLabel" name="pathToFileVerify_Path_2">
+          <widget class="QLabel" name="browsePublicKey_Path">
            <property name="enabled">
             <bool>true</bool>
            </property>
@@ -514,7 +514,7 @@ border: 2px solid rgb(0, 255, 65); </string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">background-color: rgb(13, 59, 13);
+          <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -551,7 +551,7 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: rgb(13, 59, 13);
+            <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
@@ -576,6 +576,177 @@ border: 2px solid rgb(0, 255, 65); </string>
             </size>
            </property>
           </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="browseZipFile_4">
+         <item>
+          <widget class="QPushButton" name="saveToPathKey_Button">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>300</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(4, 30, 4);
+font: 16pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string>SAVE  TO..</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="saveToPathKey_Path">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(13, 59, 13);
+font: 12pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="browseZipFile_5">
+         <item>
+          <widget class="QPushButton" name="loadPubKey_Button">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>300</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(4, 30, 4);
+font: 16pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string>LOAD  PUB  KEY</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="loadPubKey_Path">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(13, 59, 13);
+font: 12pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="browseZipFile_6">
+         <item>
+          <widget class="QPushButton" name="loadPrivKey_Button">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>300</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(4, 30, 4);
+font: 16pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string>LOAD  PRIV  KEY</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="loadPrivKey_Path">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: rgb(13, 59, 13);
+font: 12pt &quot;ArcadeClassic&quot;;
+color:rgb(0, 255, 65);
+border: 2px solid rgb(0, 255, 65); </string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
          </item>
         </layout>
        </item>
@@ -655,13 +826,13 @@ border: 2px solid rgb(0, 255, 65); </string>
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>200</height>
+             <height>100</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
              <width>16777215</width>
-             <height>250</height>
+             <height>100</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -683,13 +854,13 @@ border: 2px solid rgb(0, 255, 65); </string>
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>200</height>
+             <height>100</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
              <width>16777215</width>
-             <height>250</height>
+             <height>100</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -706,7 +877,7 @@ border: 2px solid rgb(0, 255, 65); </string>
         </layout>
        </item>
        <item>
-        <widget class="QPushButton" name="saveToPath_Button_2">
+        <widget class="QPushButton" name="saveToKeys_Button">
          <property name="minimumSize">
           <size>
            <width>300</width>
@@ -720,13 +891,13 @@ border: 2px solid rgb(0, 255, 65); </string>
           </size>
          </property>
          <property name="styleSheet">
-          <string notr="true">background-color: rgb(13, 59, 13);
+          <string notr="true">background-color: rgb(4, 30, 4);
 font: 16pt &quot;ArcadeClassic&quot;;
 color:rgb(0, 255, 65);
 border: 2px solid rgb(0, 255, 65); </string>
          </property>
          <property name="text">
-          <string>SAVE</string>
+          <string>SAVE  KEYS</string>
          </property>
         </widget>
        </item>
